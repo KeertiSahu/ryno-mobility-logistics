@@ -302,7 +302,7 @@ export function initControl() {
   $("#simSpeed").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     state.speed = +b.dataset.s;
-    $("#simSpeed").querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", x === b));
+    $("#simSpeed").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
   });
   const active = () => state.running && state.visible && !document.hidden;
   new IntersectionObserver(([e]) => (state.visible = e.isIntersecting), { threshold: 0.05 }).observe($("#control"));

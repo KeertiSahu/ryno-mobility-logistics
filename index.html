@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23CC4A00%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27white%27 text-anchor=%27middle%27%3ER%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -15,7 +16,7 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav__in">
-      <a href="#top" class="logo" aria-label="Ryno Mobility home"><span class="logo__mark">R</span>Ryno<span class="logo__sub">mobility</span></a>
+      <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">R</span>Ryno<span class="logo__sub">mobility</span></a>
       <nav aria-label="Primary" class="nav__links" id="navLinks">
         <a href="#services">Services</a>
         <a href="#how">How it works</a>
@@ -34,7 +35,7 @@
     <section class="hero" id="top">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="dot dot--live"></span> Live network · 14 hubs · 9 cities</p>
+          <p class="eyebrow"><span class="dot dot--live"></span> Live network · 9 hubs · 9 cities</p>
           <h1>Every mile, <em>one control tower.</em></h1>
           <p class="lead">First-mile pickup, line-haul and last-mile delivery on a single platform, moved by an electric fleet and tracked down to the door.</p>
 
@@ -104,14 +105,14 @@
           <div class="ctl">
             <button class="btn btn--ghost btn--sm" id="simToggle" aria-pressed="false">Pause</button>
             <div class="seg" id="simSpeed" role="group" aria-label="Simulation speed">
-              <button data-s="1" aria-selected="true">1×</button><button data-s="2" aria-selected="false">2×</button><button data-s="4" aria-selected="false">4×</button>
+              <button data-s="1" aria-pressed="true">1×</button><button data-s="2" aria-pressed="false">2×</button><button data-s="4" aria-pressed="false">4×</button>
             </div>
           </div>
         </header>
 
         <div class="ct-stats">
           <div class="card ct-stat"><span>Parcels delivered today</span><b id="stDelivered">0</b><small id="ctClock">--:--:--</small></div>
-          <div class="card ct-stat"><span>Vehicles in transit</span><b id="stTransit">0</b><small>of 16 in fleet</small></div>
+          <div class="card ct-stat"><span>Vehicles in transit</span><b id="stTransit">0</b><small>of 16 in demo fleet</small></div>
           <div class="card ct-stat"><span>On-time rate (live)</span><b id="stOtd">0%</b><small id="stSaved">target 95%</small></div>
           <div class="card ct-stat ct-stat--al"><span>Open exceptions</span><b id="stAlerts">0</b><small>act before they escalate</small></div>
         </div>
@@ -256,7 +257,7 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <div><a href="#top" class="logo logo--light"><span class="logo__mark">R</span>Ryno<span class="logo__sub">mobility</span></a>
+      <div><a href="#top" class="logo logo--light"><span class="logo__mark" aria-hidden="true">R</span>Ryno<span class="logo__sub">mobility</span></a>
         <p>Moving goods. Connecting possibilities.</p></div>
       <nav aria-label="Footer"><a href="#services">Services</a><a href="#performance">Performance</a><a href="#network">Network</a><a href="#faq">FAQ</a></nav>
       <small>© 2026 Ryno Mobility. Demo site. All metrics are illustrative.</small>

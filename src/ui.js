@@ -19,10 +19,20 @@ export function enhanceSelect(sel) {
   btn.className = "dd__btn";
   btn.setAttribute("aria-haspopup", "listbox");
   btn.setAttribute("aria-expanded", "false");
-  btn.setAttribute("aria-label", sel.getAttribute("aria-label") || label?.textContent.trim() || "Select");
   if (sel.id) btn.id = sel.id + "-btn";
   const txt = document.createElement("span");
   txt.className = "dd__txt";
+  txt.id = (sel.id || "dd") + "-txt";
+  // Accessible name = field label + current value, so it contains the visible text.
+  let labelEl = label;
+  if (!labelEl) {
+    labelEl = document.createElement("span");
+    labelEl.className = "sr";
+    labelEl.textContent = sel.getAttribute("aria-label") || "Select";
+    wrap.appendChild(labelEl);
+  }
+  labelEl.id = labelEl.id || (sel.id || "dd") + "-lbl";
+  btn.setAttribute("aria-labelledby", `${labelEl.id} ${txt.id}`);
   btn.appendChild(txt);
   btn.insertAdjacentHTML("beforeend", '<svg class="dd__chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 
