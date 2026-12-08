@@ -240,13 +240,14 @@
           <p class="lead">Share the lane and load. We'll respond with a rate and transit time within one business day.</p>
         </div>
         <form class="card form" id="quoteForm" novalidate>
-          <div class="f"><label for="from">Pickup pincode / city</label><input id="from" required /></div>
-          <div class="f"><label for="to">Delivery pincode / city</label><input id="to" required /></div>
+          <div class="f"><label for="from">Pickup pincode / city</label><input id="from" name="Pickup" required autocomplete="off" /></div>
+          <div class="f"><label for="to">Delivery pincode / city</label><input id="to" name="Delivery" required autocomplete="off" /></div>
           <div class="f"><label for="load">Load type</label>
-            <select id="load" required><option value="">Choose</option><option>Parcels</option><option>Pallets (LTL)</option><option>Full truckload</option><option>Temperature-controlled</option><option>Returns</option></select></div>
-          <div class="f"><label for="wt">Approx. weight (kg)</label><input id="wt" type="number" min="1" /></div>
-          <div class="f f--full"><label for="email">Work email</label><input id="email" type="email" required /></div>
-          <button class="btn f--full" type="submit">Request quote</button>
+            <select id="load" name="Load type" required><option value="">Choose</option><option>Parcels</option><option>Pallets (LTL)</option><option>Full truckload</option><option>Temperature-controlled</option><option>Returns</option></select></div>
+          <div class="f"><label for="wt">Approx. weight (kg)</label><input id="wt" name="Weight (kg)" type="number" min="1" /></div>
+          <div class="f f--full"><label for="email">Work email</label><input id="email" name="Email" type="email" required autocomplete="email" /></div>
+          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn f--full" type="submit" id="quoteBtn">Request quote</button>
           <p class="form__msg f--full" id="formMsg" role="status"></p>
         </form>
       </div>

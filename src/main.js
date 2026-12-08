@@ -234,17 +234,58 @@ $("#faqList").innerHTML = faqs.map(([q, a], i) => `<details ${i === 0 ? "open" :
 
 /* ---------- quote form ---------- */
 enhanceSelect($("#load"));
-$("#quoteForm").addEventListener("submit", (e) => {
+// Quote requests are emailed to the owner via Web3Forms (https://web3forms.com).
+// The access key is public by design: it can only deliver mail to the address it was issued for.
+const QUOTE_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "59d10d60-e175-4ba7-8297-8567b08e5dd3";
+// Builds the notification email. Web3Forms renders each key as a labelled row, in this order.
+function emailPayload(d) {
+  const kg = Number(d["Weight (kg)"]);
+  const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
+  return {
+    access_key: WEB3FORMS_KEY,
+    subject: `🚚 New quote request: ${d.Pickup} → ${d.Delivery}`,
+    from_name: "Ryno Mobility · Website quotes",
+    replyto: d.Email,
+    "📍 Pickup": d.Pickup,
+    "🏁 Delivery": d.Delivery,
+    "📦 Load type": d["Load type"],
+    "⚖️ Approx. weight": kg ? `${kg.toLocaleString("en-IN")} kg` : "Not specified",
+    "✉️ Customer email (hit Reply)": d.Email,
+    "🕒 Received (IST)": when,
+    "🌐 Sent from": location.hostname,
+  };
+}
+$("#quoteForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = e.target, msg = $("#formMsg");
+  const f = e.target, msg = $("#formMsg"), btn = $("#quoteBtn");
   let ok = true;
   f.querySelectorAll("[required]").forEach((i) => {
     const bad = !i.value.trim() || (i.type === "email" && !/^\S+@\S+\.\S+$/.test(i.value));
     i.setAttribute("aria-invalid", bad); if (bad) ok = false;
   });
-  msg.style.color = ok ? "" : "var(--red)";
-  msg.textContent = ok ? "Thanks. We'll send your rate and transit time within one business day." : "Please complete the highlighted fields.";
-  if (ok) f.reset();
+  const say = (text, color = "") => { msg.style.color = color; msg.textContent = text; };
+  if (!ok) return say("Please complete the highlighted fields.", "var(--red)");
+  if (f.elements.botcheck.value) return; // honeypot: bots fill hidden fields
+
+  const data = Object.fromEntries(new FormData(f));
+  delete data.botcheck;
+  btn.disabled = true; btn.textContent = "Sending…"; say("");
+  try {
+    const res = await fetch(QUOTE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(emailPayload(data)),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.success) throw new Error(out.message || res.status);
+    say("Thanks. We'll send your rate and transit time within one business day.", "var(--teal)");
+    f.reset();
+  } catch (err) {
+    say("Sorry, we couldn't send that. Please try again in a moment.", "var(--red)");
+  } finally {
+    btn.disabled = false; btn.textContent = "Request quote";
+  }
 });
 
 /* ---------- reveal on scroll ---------- */
