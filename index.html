@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ryno Mobility · EV freight & last-mile logistics</title>
+  <meta name="description" content="One control tower for first-mile, line-haul and last-mile delivery, powered by an electric fleet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="logo" aria-label="Ryno Mobility home"><span class="logo__mark">R</span>Ryno<span class="logo__sub">mobility</span></a>
+      <nav aria-label="Primary" class="nav__links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#control">Live demo</a>
+        <a href="#performance">Performance</a>
+        <a href="#network">Network</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#quote" class="btn btn--sm">Get a quote</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot dot--live"></span> Live network · 14 hubs · 9 cities</p>
+          <h1>Every mile, <em>one control tower.</em></h1>
+          <p class="lead">First-mile pickup, line-haul and last-mile delivery on a single platform, moved by an electric fleet and tracked down to the door.</p>
+
+          <form class="track" id="trackForm" aria-label="Track a shipment">
+            <label for="awb" class="sr">Tracking number</label>
+            <input id="awb" name="awb" placeholder="Enter AWB, e.g. RYN84210377" autocomplete="off" />
+            <button class="btn" type="submit">Track shipment</button>
+          </form>
+          <div class="track__result" id="trackResult" aria-live="polite" hidden></div>
+
+          <ul class="chips">
+            <li>Live GPS tracking</li><li>OTP + photo POD</li><li>Fare shown upfront</li><li>Bikes to 8 ft trucks</li>
+          </ul>
+        </div>
+
+        <div class="hero__map" aria-label="Animated map of shipments moving between hubs">
+          <svg id="routeMap" viewBox="0 0 600 460" role="img" aria-label="Network map with shipments in transit"></svg>
+          <div class="map__card map__card--a"><b>412</b> vehicles in transit</div>
+          <div class="map__card map__card--b"><span class="dot dot--ok"></span> 96.4% on time today</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust" aria-label="Certifications and partners">
+      <div class="wrap trust__in">
+        <span>Trusted by 1,800+ shippers</span>
+        <ul>
+          <li>ISO 9001</li><li>ISO 14001</li><li>GDP-compliant cold chain</li><li>GST e-way bill ready</li><li>ULIP integrated</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">What we move</p>
+          <h2>Built for every leg of the supply chain.</h2>
+          <p class="lead">From a single document to a full truckload, planned, dispatched and proven on one system.</p>
+        </header>
+        <div class="grid grid--3" id="serviceGrid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec sec--dark" id="how">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Shipment lifecycle</p>
+          <h2>Book. Track. <em>Proven delivered.</em></h2>
+        </header>
+        <ol class="steps" id="steps"></ol>
+        <div class="stepdetail" id="stepDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- LIVE CONTROL TOWER -->
+    <section class="sec sec--tint" id="control">
+      <div class="wrap">
+        <header class="sec__head sec__head--row">
+          <div>
+            <p class="eyebrow"><span class="dot dot--live"></span> Live demo · simulated</p>
+            <h2>The control tower, <em>live.</em></h2>
+            <p class="lead">Watch the fleet move, exceptions appear and the on-time rate react. Act on an alert before it breaches SLA.</p>
+          </div>
+          <div class="ctl">
+            <button class="btn btn--ghost btn--sm" id="simToggle" aria-pressed="false">Pause</button>
+            <div class="seg" id="simSpeed" role="group" aria-label="Simulation speed">
+              <button data-s="1" aria-selected="true">1×</button><button data-s="2" aria-selected="false">2×</button><button data-s="4" aria-selected="false">4×</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="ct-stats">
+          <div class="card ct-stat"><span>Parcels delivered today</span><b id="stDelivered">0</b><small id="ctClock">--:--:--</small></div>
+          <div class="card ct-stat"><span>Vehicles in transit</span><b id="stTransit">0</b><small>of 16 in fleet</small></div>
+          <div class="card ct-stat"><span>On-time rate (live)</span><b id="stOtd">0%</b><small id="stSaved">target 95%</small></div>
+          <div class="card ct-stat ct-stat--al"><span>Open exceptions</span><b id="stAlerts">0</b><small>act before they escalate</small></div>
+        </div>
+
+        <div class="ct-grid">
+          <div class="ct-map">
+            <svg id="ctMap" viewBox="0 0 600 460" role="img" aria-label="Live map of electric vehicles moving between hubs. Select a vehicle to inspect it."></svg>
+            <ul class="ct-legend" aria-hidden="true">
+              <li><i class="lg-dot lg-dot--transit"></i>In transit</li><li><i class="lg-dot lg-dot--dwell"></i>At hub</li>
+              <li><i class="lg-dot lg-dot--charge"></i>Charging</li><li><i class="lg-dot lg-dot--alert"></i>Exception</li>
+            </ul>
+          </div>
+          <aside class="ct-side">
+            <section class="card ct-panel" aria-label="Open exceptions">
+              <header><h3>Exceptions</h3><span class="badge badge--n" id="alertCount" data-n="0">0</span></header>
+              <ul id="alerts" class="alerts"></ul>
+            </section>
+            <section class="card ct-panel" aria-label="Vehicle details">
+              <header><h3>Vehicle</h3><select id="vehPick" aria-label="Inspect a vehicle" data-size="sm" data-align="end"></select></header>
+              <div id="vehPanel"></div>
+            </section>
+            <section class="card ct-panel" aria-label="Event feed">
+              <header><h3>Event feed</h3></header>
+              <ol id="feed" class="feed"></ol>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI -->
+    <section class="sec" id="performance">
+      <div class="wrap">
+        <header class="sec__head sec__head--row">
+          <div>
+            <p class="eyebrow">Network performance</p>
+            <h2>Numbers we run the business on.</h2>
+            <p class="lead">Operational KPIs, measured the way logistics teams measure them. Figures are illustrative.</p>
+          </div>
+          <div class="seg" role="tablist" aria-label="Time period" id="period">
+            <button role="tab" data-p="7d">7 days</button>
+            <button role="tab" data-p="30d" aria-selected="true">30 days</button>
+            <button role="tab" data-p="12m">12 months</button>
+          </div>
+        </header>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="charts">
+          <article class="card chart">
+            <header><h3>On-time delivery rate</h3><span class="legend"><i class="lg lg--teal"></i>OTD <i class="lg lg--dash"></i>Target 95%</span></header>
+            <div id="otdChart" class="chart__body"></div>
+          </article>
+          <article class="card chart">
+            <header><h3>Deliveries by hour of day</h3><span class="muted">Peak window highlighted</span></header>
+            <div id="hourChart" class="chart__body"></div>
+          </article>
+        </div>
+
+        <div class="charts charts--3">
+          <article class="card">
+            <header><h3>Fleet status</h3></header>
+            <div id="fleet"></div>
+          </article>
+          <article class="card">
+            <header><h3>Failed-delivery reasons</h3></header>
+            <div id="fails"></div>
+          </article>
+          <article class="card">
+            <header><h3>Secondary KPIs</h3></header>
+            <dl class="mini" id="mini"></dl>
+          </article>
+        </div>
+
+        <article class="card table">
+          <header><h3>Regional scorecard</h3><span class="muted">RAG status vs target</span></header>
+          <div class="table__scroll"><table id="regions"></table></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="sec sec--tint" id="network">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Network & technology</p>
+          <h2>A network that plans itself.</h2>
+          <p class="lead">Hub-and-spoke line-haul feeds dense last-mile zones. Route optimisation, ETA prediction and load matching keep trucks full and customers informed.</p>
+          <ul class="ticks">
+            <li><b>Route optimisation</b> cuts empty kilometres with load consolidation and time-window routing.</li>
+            <li><b>Predictive ETA</b> updates as traffic, dwell time and driver hours change.</li>
+            <li><b>API & EDI</b> plug into ERP, WMS and marketplaces.</li>
+            <li><b>EV-first fleet</b> with charging scheduling built into dispatch.</li>
+          </ul>
+        </div>
+        <div class="hubs" id="hubs" aria-label="Hub coverage"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="sec">
+      <div class="wrap grid grid--3">
+        <blockquote class="card quote"><p>“First-attempt success went from 84% to 93% once OTP handover and slot booking went live.”</p><footer>Head of Fulfilment, D2C retailer</footer></blockquote>
+        <blockquote class="card quote"><p>“Hub dwell time fell by a third. We finally see where parcels wait, not just where they are.”</p><footer>Logistics Manager, FMCG distributor</footer></blockquote>
+        <blockquote class="card quote"><p>“Cold-chain temperature logs are attached to every POD. Audits are no longer a scramble.”</p><footer>Quality Lead, pharma wholesaler</footer></blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec sec--tint" id="faq">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Good to know</p>
+          <h2>Logistics, cleared up.</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="sec" id="quote">
+      <div class="wrap quote__wrap">
+        <div>
+          <p class="eyebrow">Get a quote</p>
+          <h2>Tell us what's moving.</h2>
+          <p class="lead">Share the lane and load. We'll respond with a rate and transit time within one business day.</p>
+        </div>
+        <form class="card form" id="quoteForm" novalidate>
+          <div class="f"><label for="from">Pickup pincode / city</label><input id="from" required /></div>
+          <div class="f"><label for="to">Delivery pincode / city</label><input id="to" required /></div>
+          <div class="f"><label for="load">Load type</label>
+            <select id="load" required><option value="">Choose</option><option>Parcels</option><option>Pallets (LTL)</option><option>Full truckload</option><option>Temperature-controlled</option><option>Returns</option></select></div>
+          <div class="f"><label for="wt">Approx. weight (kg)</label><input id="wt" type="number" min="1" /></div>
+          <div class="f f--full"><label for="email">Work email</label><input id="email" type="email" required /></div>
+          <button class="btn f--full" type="submit">Request quote</button>
+          <p class="form__msg f--full" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <div><a href="#top" class="logo logo--light"><span class="logo__mark">R</span>Ryno<span class="logo__sub">mobility</span></a>
+        <p>Moving goods. Connecting possibilities.</p></div>
+      <nav aria-label="Footer"><a href="#services">Services</a><a href="#performance">Performance</a><a href="#network">Network</a><a href="#faq">FAQ</a></nav>
+      <small>© 2026 Ryno Mobility. Demo site. All metrics are illustrative.</small>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
